@@ -19,6 +19,7 @@ class Sprite(pygame.sprite.Sprite):
         super().__init__()
         self.image=pygame.Surface([width,height])
         self.image.fill(pygame.Color('dodgerblue')) #bg color of sprite
+        pygame.draw.rect(self.image, color, pygame.Rect(0, 0, width, height))
         self.rect=self.image.get_rect()
 
     def move(self,x_change,y_change):
@@ -61,7 +62,7 @@ while running:
         keys = pygame.key.get_pressed()
         x_change=(keys[pygame.K_RIGHT]-keys[pygame.K_LEFT])*MOVEMENT_SPEED
         y_change=(keys[pygame.K_DOWN]-keys[pygame.K_UP])*MOVEMENT_SPEED
-
+        sprite1.move(x_change, y_change)
         if sprite1.rect.colliderect(sprite2.rect):
             all_sprites.remove(sprite2)
             won =True
