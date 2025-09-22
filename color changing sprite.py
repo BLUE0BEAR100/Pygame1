@@ -33,9 +33,9 @@ def main():
         if pressed[pygame.K_UP]: y -=3
         if pressed[pygame.K_DOWN]: y +=3
 
-
         x = min(max(0,x), screen_width-sprite_width)
         y = min(max(0,y), screen_height-sprite_height)
+
 
         #change cololr based on 
         if x == 0: current_color = colors['blue']
